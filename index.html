@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.png">
+
+<title>Ortopedia Happy Feet</title>
+
+<style>
+
+/* ====== FONDO ====== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+  background: linear-gradient(180deg, #eaf4ff, #cfe3ff);
+}
+
+/* ====== BANNER ====== */
+.banner {
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ====== NAV ====== */
+nav {
+  display: flex;
+  background: rgba(214, 228, 255, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 8px;
+  gap: 8px;
+}
+
+/* ====== TABS ====== */
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 18px 12px;
+  border-radius: 14px;
+  transition: 0.25s ease;
+  color: #1f3c88;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.65),
+    rgba(255,255,255,0.25)
+  );
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset 0 -2px 6px rgba(0,0,0,0.1),
+    0 4px 10px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.tab::before {
+  content: "";
+  position: absolute;
+  top: -80%;
+  left: -60%;
+  width: 80%;
+  height: 250%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.6),
+    transparent
+  );
+  transform: rotate(25deg);
+  transition: 0.5s;
+}
+
+.tab:hover::before {
+  left: 120%;
+}
+
+.tab:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.tab.active {
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(
+    180deg,
+    rgba(60,120,255,0.9),
+    rgba(30,60,160,0.85)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* ====== CONTENIDO ====== */
+.section {
+  display: none;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.section.active {
+  display: block;
+}
+
+/* ====== MAPA ====== */
+.map {
+  margin-top: 15px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ====== CONTACTO ====== */
+.contact-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+/* ====== LOGIN ====== */
+.login-box {
+  max-width: 360px;
+  margin: 30px auto;  
+  padding: 25px 35px;  
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+  box-sizing: border-box;
+}
+
+.login-box label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #1f3c88;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.2);
+  background: rgba(255,255,255,0.65);
+  box-sizing: border-box;
+}
+
+.login-box button {
+  margin-top: 18px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(90deg, #ffb347, #ff7a18);
+  box-shadow: 0 8px 18px rgba(255,122,24,0.35);
+  transition: 0.2s ease;
+}
+
+.login-box button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 22px rgba(255,122,24,0.45);
+}
+
+#login-msg {
+  margin-top: 10px;
+  color: red;
+  font-weight: bold;
+}
+
+#acceso h2 {
+  text-align: center;
+}
+
+.justificado {
+  text-align: justify;
+}
+
+/* ===== TEXTO + IMAGEN ===== */
+.text-image-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.text-image-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.img-lateral {
+  width: 45%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+/* ===== CERTIFICADOS ===== */
+.certificados {
+  margin: 40px auto;
+  max-width: 720px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.6),
+    0 10px 25px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+.img-certificado {
+  width: 60%;
+  margin-top: 15px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.accordion {
+  max-width: 800px;
+  margin-top: 20px;
+}
+
+.item {
+  margin-bottom: 10px;
+}
+
+.accordion-btn {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(10px);
+  font-weight: 600;
+  color: #1f3c88;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: 0.2s ease;
+}
+
+.accordion-btn:hover {
+  transform: scale(1.01);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 0 0 12px 12px;
+  padding: 0 16px;
+  border-top: 1px solid rgba(255,255,255,0.5);
+}
+
+.accordion-content p {
+  margin: 12px 0;
+  text-align: justify;
+}
+
+.desplegable {
+  width: 70%;
+  height: auto;
+  display: block;
+  margin: 15px auto;
+}
+
+.productos-wrapper {
+  padding: 40px 20px;
+}
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 900px;
+  margin: 0 auto; 
+}
+
+/* TARJETAS GLASS */
+.producto-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    0 10px 25px rgba(0,0,0,0.12);
+  transition: 0.25s ease;
+}
+
+.producto-card::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 80%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.5),
+    transparent
+  );
+  transform: rotate(25deg);
+  transition: 0.6s;
+}
+
+.producto-card:hover::before {
+  left: 120%;
+}
+
+.producto-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.producto-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.producto-card h3 {
+  margin: 12px;
+  text-align: center;
+  color: #1f3c88;
+}
+
+/* BOTÓN VOLVER */
+.back-btn {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+}
+
+.medida-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.medida-tab {
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  font-weight: bold;
+  color: #1f3c88;
+  transition: 0.2s;
+}
+
+.medida-tab:hover {
+  transform: translateY(-3px);
+}
+
+.medida-panel {
+  display: none;
+  padding: 20px;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.medida-panel.active {
+  display: block;
+}
+
+.back-top {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.back-top button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(10px);
+}
+
+.galeria-baño {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.galeria-baño img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  transition: 0.2s ease;
+}
+
+.galeria-baño img:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 1000px) {
+  .galeria-baño {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .galeria-baño {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.catalogo-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.item-medida {
+  text-align: center;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.item-medida img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+.item-medida p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #1f3c88;
+}
+
+@media (max-width: 900px) {
+  .catalogo-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .catalogo-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  /* Convierte el menú principal en una rejilla de 2 columnas */
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .tab {
+    padding: 12px 6px;
+    font-size: 14px;
+  }
+  
+  /* Pestañas internas de ortopedia a medida en 2 columnas */
+  .medida-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 20px 15px;
+  }
+  
+  /* Pasa los bloques de foto y texto de horizontal a vertical */
+  .text-image-row, .text-image-row.reverse {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  /* Hace que las fotos laterales ocupen todo el ancho disponible */
+  .img-lateral {
+    width: 100%;
+    height: 220px;
+  }
+
+  /* Catálogo principal de productos a 2 columnas */
+  .productos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  
+  /* Catálogo de Órtesis/Prótesis a 2 columnas */
+  .catalogo-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  /* Galería de bañadores en pantallas medianas */
+  .galeria-baño {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  /* Reduce el tamaño del banner para que no ocupe toda la pantalla del teléfono */
+  .banner {
+    height: 160px;
+  }
+
+  /* Reduce textos del menú para pantallas muy estrechas */
+  .tab {
+    font-size: 13px;
+    padding: 10px 4px;
+  }
+
+  /* Deja los catálogos en 1 sola columna para que las fotos se vean grandes */
+  .productos-grid, .catalogo-3 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Galería de bañadores a 2 columnas */
+  .galeria-baño {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .img-certificado {
+    width: 90%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ====== BANNER ====== -->
+<div class="banner">
+  <img src="header.jpg" alt="Banner principal">
+</div>
+
+<!-- ====== MENÚ ====== -->
+<nav>
+  <div class="tab active" onclick="showTab('inicio', this)">Inicio</div>
+  <div class="tab" onclick="showTab('productos', this)">Productos</div>
+  <div class="tab" onclick="showTab('servicios', this)">Servicios</div>
+  <div class="tab" onclick="showTab('ortopedia-a-medida', this)">Ortopedia a medida</div>
+  <div class="tab" onclick="showTab('contacto', this)">Contacto</div>
+  <div class="tab" onclick="showTab('acceso', this)">Acceso profesionales</div>
+</nav>
+
+<!-- ====== SECCIONES ====== -->
+
+<div id="inicio" class="section active">
+  <h2>Inicio</h2>
+  <div class="text-image-row">
+    <p class="justificado">Desde Happy Feet tenemos como objetivo mejorar la calidad de vida de la población.
+     Para ello, tenemos a su disposición una amplia gama de productos ortopédicos y productos de apoyo, de calidad y al mejor precio. <br><br>
+Trabajamos diariamente para poder ofrecer soluciones cómodas, eficaces y adaptadas a las necesidades personales de cada paciente, garantizando así un trato cercano y a la vez profesional y asegurando así la satisfacción de nuestros pacientes.</p>
+    <img src="imagen1.jpg" class="img-lateral">
+  </div>
+
+  <div class="text-image-row reverse">
+    <img src="imagen2.jpg" class="img-lateral">
+    <p class="justificado">Ofrecemos distintos tipos de servicios, disponemos de taller propio y de un equipo formado por profesionales del sector ortoprotésico. Nuestra finalidad es encontrar soluciones personalizadas a cada paciente según sus necesidades.<br><br>
+Además, somos una empresa en constante crecimiento, por lo que nos comprometemos a la mejora continua de nuestros servicios y a la incorporación de innovaciones y nuevas tecnologías.</p>
+  </div>
+
+  <div class="certificados">
+    <h3>Certificados de calidad</h3>
+    <p class="justificado">Nuestra ortopedia está respaldada por certificaciones oficiales: ISO-9001 (EC-2664/06 y EC-5939/10) en materia de gestión de calidad, e ISO-14001 (MA-1870/10 y MA-3027/10) en materia de gestión medioambiental. Estos certificados garantizan la calidad de nuestros productos, asegurando la máxima seguridad.</p>
+    <img src="certificado.png" class="img-certificado">
+  </div>
+</div>
+
+<div id="productos" class="section">
+  <h2>Productos</h2>
+  <div class="productos-wrapper">
+    <div class="productos-grid">
+      <div class="producto-card" onclick="showTab('movilidad')">
+        <img src="movilidad1.jpg" alt="movilidad" style="width:100%; max-width:400px; border-radius:10px; margin-bottom:15px;">
+        <h3>Movilidad</h3>
+      </div>
+      <div class="producto-card" onclick="showTab('ayudas')">
+        <img src="ayudas.jpg" alt="movilidad" style="width:100%; max-width:400px; border-radius:10px; margin-bottom:15px;">
+        <h3>Ayudas técnicas</h3>
+      </div>
+      <div class="producto-card" onclick="showTab('antiescaras')">
+        <img src="descanso.jpg" alt="movilidad" style="width:100%; max-width:400px; border-radius:10px; margin-bottom:15px;">
+        <h3>Antiescaras</h3>
+      </div>
+      <div class="producto-card" onclick="showTab('mastectomia')">
+        <img src="mastectomia.webp" alt="movilidad" style="width:100%; max-width:400px; border-radius:10px; margin-bottom:15px;">
+        <h3>Mastectomía</h3>
+      </div>
+      <div class="producto-card" onclick="showTab('presoterapia-y-compresion')">
+        <img src="presoterapia.jpeg" alt="movilidad" style="width:100%; max-width:400px; border-radius:10px; margin-bottom:15px;">
+        <h3>Presoterapia y compresión</h3>
+      </div>
+      <div class="producto-card" onclick="showTab('calzado')">
+        <img src="calzado.webp" alt="movilidad" style="width:100%; max-width:400px; border-radius:10px; margin-bottom:15px;">
+        <h3>Calzado</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="movilidad" class="section">
+  <div class="back-btn" onclick="showTab('productos')">← Volver</div>
+  <h2>Movilidad</h2>
+  <p>Consideramos la movilidad como una primera necesidad. Por ello, disponemos de una amplia gama de productos que se adaptan a tus necesidades reales.</p>
+  <ul>
+    <li><strong>Sillas de ruedas manuales:</strong> Básicas, plegables, de exterior o interior, en acero y aluminio, con accesorios como reposapiés elevables, cabeceros o inodoros...</li>
+  </ul>
+  <img src="movilidad1.jpg" alt="Silla de ruedas manual">
+  <ul>
+    <li><strong>Sillas de ruedas eléctricas:</strong> Plegables, de exterior o interior, compactas, con tracción delantera, trasera o central, elevadoras, reclinables, verticalizadoras...</li>
+  </ul>
+  <img src="movilidad2.jpg" alt="Silla de ruedas eléctrica">
+  <ul>
+    <li><strong>Bastones:</strong> Pinzas de codo, soporte para muletas, cintas de mano y distintos accesorios para cada tipo de situación.</li>
+  </ul>
+  <img src="movilidad3.jpg" alt="Bastones">
+  <ul>
+    <li><strong>Muletas:</strong> Disponemos de modelos ligeros, ajustables y cómodos.</li>
+  </ul>
+  <img src="movilidad6.jpg" alt="muletas">
+  <ul>
+    <li><strong>Andadores:</strong> Ergonómicos, ultraligeros, de tres o cuatro ruedas, regulables en altura, con asiento plegado, con soportes, cestas, sistemas de frenado...</li>
+  </ul>
+  <img src="movilidad4.jpg" alt="Andadores">
+  <ul>
+    <li><strong>Scooters eléctricos:</strong> Disponemos de varios modelos en función del peso, edad, grado de movilidad y entorno. Contamos tanto con scooters plegables como con modelos de gran autonomía.</li>
+  </ul>
+  <img src="movilidad5.jpg" alt="Scooters">
+  <div class="back-top">
+    <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Volver arriba</button>
+  </div>
+</div>
+
+<div id="antiescaras" class="section">
+  <div class="back-btn" onclick="showTab('productos')">← Volver</div>
+  <h2>Antiescaras</h2>
+  <p>Ofrecemos colchones y cojines fabricados con material antiescaras, diseñado para evitar que se produzcan úlceras, heridas y necrosis en pacientes que padecen problemas circulatorios y que permanecen inmóviles durante periodos de tiempo prolongados.</p>
+<div class="text-image-row">
+   <img src="antiescaras1.webp" class="img-lateral">
+   <img src="antiescaras2.jpg" class="img-lateral">
+</div>
+  <p><em><strong>Próximamente:</strong> Catálogo detallado.</em></p>
+</div>
+
+<div id="mastectomia" class="section">
+  <div class="back-btn" onclick="showTab('productos')">← Volver</div>
+  <h2>Mastectomía</h2>
+  <p>Productos para mujeres mastectomizadas, como prótesis externas de mama y rellenos mamarios de todas las tallas, sujetadores para prótesis y bañadores.<br>Nuestras prótesis son de silicona de alta calidad y te ayudamos a adaptarla a tu cuerpo. Disponemos de modelos ligeros, de regulación térmica, adhesivas, parciales, de descanso o de baño.</p>
+  <img src="mama.png" class="img-lateral">
+  <p><em><strong>Nuestros modelos actuales de bañadores:</strong></em></p>
+  <div class="galeria-baño">
+    <img src="b1.jpg" alt="bañador">
+    <img src="b2.jpg" alt="bañador">
+    <img src="b3.jpg" alt="bañador">
+    <img src="b4.jpg" alt="bañador">
+    <img src="b5.webp" alt="bañador">
+    <img src="b6.jpg" alt="bañador">
+    <img src="b7.jpg" alt="bañador">
+    <img src="b8.jpg" alt="bañador">
+    <img src="b9.webp" alt="bañador">
+    <img src="b10.webp" alt="bañador">
+  </div>
+  <div class="back-top">
+    <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Volver arriba</button>
+  </div>
+</div>
+
+<div id="presoterapia-y-compresion" class="section">
+  <div class="back-btn" onclick="showTab('productos')">← Volver</div>
+  <h2>Presoterapia y compresión</h2>
+  <p>El tratamiento mediante compresión consiste en la aplicación de presión externa de forma controlada en las extremidades inferiores con el fin de mejorar la circulación y reducir la inflamación en las piernas. Se ha demostrado que es la medida preventiva más eficaz para tratar patologías como las varices, el lipedema, linfedema, entre otros.<br><br>Disponemos de medias de compresión de distintos modelos, colores, fuerzas de compresión (elasticidad) y tipos de tejido (plano o circular).<br>Nuestras medias han sido probadas y se ha demostrado que tienen acción medicinal y que además ayudan a evitar las piernas cansadas y pesadas, los calambres y las dolencias graves.</p>
+  <img src="compresion.jpg" class="img-lateral">
+</div>
+
+<div id="calzado" class="section">
+  <div class="back-btn" onclick="showTab('productos')">← Volver</div>
+  <h2>Calzado</h2>
+  <p>Calzado ortopédico adaptable a las necesidades individuales de cada paciente. Además, está preparado para que pueda colocarse fácilmente plantillas ortopédicas, permitiendo el máximo confort en todo momento.</p>
+  <p><em><strong>Modelos disponibles actualmente:</strong></em></p>
+  <img src="zapatos.png" style="width:100%; max-width:1250px; height:auto; border-radius:12px;">
+</div>
+
+<div id="ayudas" class="section">
+  <div class="back-btn" onclick="showTab('productos')">← Volver</div>
+  <h2>Ayudas técnicas</h2>
+  <p>Adaptaciones para facilitar la movilidad en la vida diaria, tanto en el hogar, como en residencias y hospitales.<br>Disponemos de grúas para elevación y transporte (de techo o de bipedestación) de pacientes que permiten plegarse, junto con varios tipos de arneses cómodos y seguros, para cada necesidad.<br>También ofrecemos productos para que las tareas sencillas de la vida diaria sean más sencillas y cómodas de realizar. Destacamos utensilios de cocina, cubiertos y vasos especiales, ayudas para vestirse, para leer, para el jardín, pedaliers de ejercicio,...</p>
+  <img src="ayudas2.jpg" class="img-lateral">
+</div>
+
+<div id="servicios" class="section">
+  <h2>SERVICIOS</h2>
+  <div class="accordion">
+    <div class="item">
+      <button class="accordion-btn">Estudio biomecánico de la pisada</button>
+      <div class="accordion-content">
+        <p>Consiste en el análisis del pie en estática y dinámica para obtener datos sobre presiones, posiciones, gestos, etc. Esto permite valorar alteraciones anómalas asociados a patologías.<br><br>Evaluamos el estado muscular y articular para conocer los detalles de la marcha y las posturas, para así determinar tu tipo de pie y tu forma de pisar.<br>Ello permitirá:</p>
+        <ul>
+          <li>Analizar cómo funciona el pie y cómo puede afectar a otras partes del cuerpo, sobre todo zonas como tobillo, rodillas, cadera o columna.</li>
+          <li>Cómo la forma de pisar puede afectar sobre una posible lesión.</li>
+          <li>Prevenir lesiones y establecer un tratamiento ortopédico.</li>
+        </ul>
+        <img src="pisada.webp" class="desplegable">
+      </div>
+    </div>
+
+    <div class="item">
+      <button class="accordion-btn">Alquiler</button>
+      <div class="accordion-content">
+        <p>Ofrecemos servicios de alquiler de productos ortopédicos a domicilio. En nuestro catálogo podrás encontrar alquiler de todo tipo de sillas de ruedas, camas articuladas, grúas scooters, andadores, muletas, bastones y colchones antiescaras.
+        <img src="alq.png" class="desplegable">
+        </p>
+      </div>
+    </div>
+
+    <div class="item">
+      <button class="accordion-btn">Adaptación de productos</button>
+      <div class="accordion-content">
+        <p>Modificamos productos ortopédicos según las necesidades del usuario. Nuestras adaptaciones comprenden:</p>
+        <ul> 
+          <li><strong>Ayudas para la movilidad:</strong> Sillas de ruedas manuales y eléctricas, scooters,...</li>
+          <li><strong>Calzado ortopédico:</strong> Plantillas personalizadas, ajustes de anchura o elevación de talón, ajuste para deformidades del pie,...</li>
+          <li><strong>Ajustes de órtesis:</strong> Férulas de tobillo-pie, rodilleras, muñequeras,...</li>
+          <li><strong>Ajustes posturales:</strong> Cojines antiescaras, respaldos lumbares, asientos para personas con deformidades o dolor crónico,...</li>
+        </ul>
+        <img src="aaa.jpg" class="desplegable">
+      </div>
+    </div>
+
+    <div class="item">
+      <button class="accordion-btn">Revisiones</button>
+      <div class="accordion-content">
+        <p>Ofrecemos programas de seguimiento personalizado para comprobar el estado de los productos ortopédicos. De esta manera podremos realizar las modificaciones necesarias para garantizar que funcionen en estado óptimo.<br> También valoramos que el tratamiento proporcionado evoluciona correctamente y se adapta en todo momento a las necesidades del paciente.
+        <img src="rehab.jpg" class="desplegable">
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ortopedia-a-medida" class="section">
+  <h2>Ortopedia a medida</h2>
+  <div class="medida-tabs">
+    <button class="medida-tab" onclick="showMedida('ortesis')">Órtesis</button>
+    <button class="medida-tab" onclick="showMedida('protesis')">Prótesis</button>
+    <button class="medida-tab" onclick="showMedida('corses')">Corsés</button>
+    <button class="medida-tab" onclick="showMedida('otros')">Otros</button>
+  </div>
+
+  <div class="medida-content">
+    <div id="ortesis" class="medida-panel active">
+      <h3>Órtesis</h3>
+      <div class="catalogo-3">
+        <div class="item-medida"><img src="or1.jpg" alt="Órtesis 1"><p>Órtesis para epicondilitis de hombro</p></div>
+        <div class="item-medida"><img src="or2.jpg" alt="Órtesis 2"><p>Cabestrillos</p></div>
+        <div class="item-medida"><img src="or3.jpg" alt="Órtesis 3"><p>Collarines cervicales</p></div>
+        <div class="item-medida"><img src="or4.jpg" alt="Órtesis 4"><p>Muñequeras</p></div>
+        <div class="item-medida"><img src="or5.jpg" alt="Órtesis 5"><p>Rodilleras</p></div>
+        <div class="item-medida"><img src="or6.jpg" alt="Órtesis 6"><p>Tobilleras</p></div>
+        <div class="item-medida"><img src="or7.jpg" alt="Órtesis 7"><p>Zapatos postquirúrgicos</p></div>
+        <div class="item-medida"><img src="or8.jpg" alt="Órtesis 8"><p>Plantillas a medida</p></div>
+        <div class="item-medida"><img src="or9.jpg" alt="Órtesis 9"><p>Bitutores</p></div>
+        <div class="item-medida"><img src="or10.png" alt="Órtesis 10"><p>Órtesis posturales de miembro inferior</p></div>
+        <div class="item-medida"><img src="or11.jpg" alt="Órtesis 11"><p>Órtesis posturales de miembro superior</p></div>
+        <div class="item-medida"><img src="or12.png" alt="Órtesis 12"><p>Órtesis antiequino</p></div>
+      </div>
+    </div>
+
+    <div id="protesis" class="medida-panel">
+      <h3>Prótesis</h3>
+      <div class="catalogo-3">
+        <div class="item-medida"><img src="pr1.jpg" alt="Prótesis 1"><p>Fundas estéticas de miembro superior</p></div>
+        <div class="item-medida"><img src="pr2.jpg" alt="Prótesis 2"><p>Prótesis pasivas funcionales de miembro superior</p></div>
+        <div class="item-medida"><img src="pr3.jpg" alt="Prótesis 3"><p>Prótesis mioeléctricas de miembro superior</p></div>
+        <div class="item-medida"><img src="pr4.jpg" alt="Prótesis 4"><p>Prótesis transfemorales de miembro inferior</p></div>
+        <div class="item-medida"><img src="pr5.jpg" alt="Prótesis 5"><p>Prótesis transtibiales de miembro inferior</p></div>
+        <div class="item-medida"><img src="pr6.jpg" alt="Prótesis 6"><p>Prótesis para amputaciones parciales de pie</p></div>
+      </div>
+    </div>
+
+    <div id="corses" class="medida-panel">
+      <h3>Corsés</h3>
+      <div class="catalogo-3">
+        <div class="item-medida"><img src="co1.jpg" alt="corsé 1"><p>Corsés para escoliosis</p></div>
+        <div class="item-medida"><img src="co2.png" alt="corsé 2"><p>Corsés para hipercifosis</p></div>
+        <div class="item-medida"><img src="co3.jpg" alt="corsé 3"><p>Corsés para hiperlordosis</p></div>
+        <div class="item-medida"><img src="co4.jpg" alt="corsé 4"><p>Corsés para torax en quilla</p></div>
+        <div class="item-medida"><img src="co5.jpg" alt="corsé 5"><p>Corsés para tórax hundido</p></div>
+        <div class="item-medida"><img src="co6.jpg" alt="corsé 6"><p>Corsé para atrofia muscular</p></div>
+      </div>
+    </div>
+
+    <div id="otros" class="medida-panel">
+      <h3>Otros</h3>
+      <div class="catalogo-3">
+        <div class="item-medida"><img src="ot1.jpg" alt="otros 1"><p>Cascos craneales</p></div>
+        <div class="item-medida"><img src="ot2.jpg" alt="otros 2"><p>Máscaras faciales de protección</p></div>
+        <div class="item-medida"><img src="ot3.jpg" alt="otros 3"><p>Tapones para oídos a medida</p></div>
+        <div class="item-medida"><img src="ot4.jpg" alt="otros 4"><p>Arnés de Pavlik</p></div>
+        <div class="item-medida"><img src="ot5.jpg" alt="otros 5"><p>Fajas</p></div>
+        <div class="item-medida"><img src="ot6.jpg" alt="otros 6"><p>Inmovilizador de clavícula</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="back-top">
+    <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Volver arriba</button>
+  </div>
+</div>
+
+<div id="contacto" class="section">
+  <h2>Contacto</h2>
+  <p>Contacte con nosotros a través de las siguientes vías. Nosotros le resolveremos cualquier problema o consulta que tenga.</p>
+  <div class="contact-line">
+    <img src="telefono.png" class="icon">
+    <span><strong>Teléfono:</strong> 955 456 123</span>
+  </div>
+  <div class="contact-line">
+    <img src="whatsapp.png" class="icon">
+    <span><strong>WhatsApp:</strong> 601 602 603</span>
+  </div>
+  <div class="contact-line">
+    <img src="email.png" class="icon">
+    <span><strong>Correo electrónico:</strong> ortopediahappyfeet@contacto.com</span>
+  </div>
+  <div class="contact-line">
+    <img src="ubicacion.png" class="icon">
+    <span><strong>Nos ubicamos en:</strong> Calle Luis Montoto, nº75, 41018, Sevilla</span>
+  </div>
+  <div class="map">
+<iframe
+  src="https://www.google.com/maps?q=Luis%20Montoto%2075,%20Sevilla&output=embed"
+  width="100%"
+  height="300"
+  style="border:0;">
+</iframe>
+  </div>
+</div>
+
+<div id="acceso" class="section">
+  <h2>Acceso profesionales</h2>
+  <div class="login-box">
+    <label>Usuario</label>
+    <input type="text" id="user">
+    <label>Contraseña</label>
+    <input type="password" id="pass">
+    <button onclick="loginFake()">Acceder</button>
+    <p id="login-msg"></p>
+  </div>
+</div>
+
+<script>
+function showTab(id, element) {
+  // Oculta todas las secciones
+  document.querySelectorAll(".section").forEach(sec => {
+    sec.classList.remove("active");
+  });
+
+  // Quita el estado activo de los botones del menú superior
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  // Muestra la sección que quieres abrir
+  const target = document.getElementById(id);
+  if (target) {
+    target.classList.add("active");
+  }
+
+  // Marca el botón del menú superior como activo (si se ha pasado como elemento)
+  if (element) {
+    element.classList.add("active");
+  }
+}
+
+/* ===== LOGIN (FALSO) ===== */
+function loginFake() {
+  document.getElementById("login-msg").innerText =
+    "Usuario y/o contraseña incorrectos";
+}
+
+/* ===== ACORDEÓN SERVICIOS ===== */
+document.addEventListener("DOMContentLoaded", () => {
+  const botones = document.querySelectorAll(".accordion-btn");
+  botones.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const content = btn.nextElementSibling;
+      const isOpen = content.style.maxHeight;
+
+      // cerrar todos
+      document.querySelectorAll(".accordion-content").forEach(c => {
+        c.style.maxHeight = null;
+      });
+
+      // abrir el clicado
+      if (!isOpen) {
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
+    });
+  });
+});
+
+function showMedida(id) {
+  document.querySelectorAll(".medida-panel").forEach(panel => {
+    panel.classList.remove("active");
+  });
+
+  const target = document.getElementById(id);
+  if (target) {
+    target.classList.add("active");
+  }
+}
+</script>
+
+</body>
+</html>
